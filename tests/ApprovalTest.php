@@ -37,7 +37,8 @@ class ApprovalTest extends TestCase
         $argv = ["", "30"];
         include(__DIR__ . '/../fixtures/texttest_fixture.php');
 
-        $output = ob_get_clean();
+        $output = (string) ob_get_clean();
+        $output = str_replace("\r\n", "\n", $output);
 
         Approvals::verifyString($output);
     }

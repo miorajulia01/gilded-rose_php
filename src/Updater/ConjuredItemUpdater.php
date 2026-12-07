@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+namespace GildedRose\Updater;
+
+use GildedRose\Item;
+
+/**
+ * Conjured items degrade twice as fast as normal items.
+ */
+final class ConjuredItemUpdater extends BaseItemUpdater
+{
+    protected function updateQualityForTheDay(Item $item): void
+    {
+        self::decreaseQuality($item);
+        self::decreaseQuality($item);
+    }
+
+    protected function updateQualityOnceExpired(Item $item): void
+    {
+        self::decreaseQuality($item);
+        self::decreaseQuality($item);
+    }
+}
